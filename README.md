@@ -1,25 +1,49 @@
-# Titanic Survival — Streamlit Demo 🚢
+# Titanic survival: a small Streamlit app
+
+A logistic regression on the Titanic passenger list, served with Streamlit and packaged with tests,
+Docker and CI. It is a small practice project; the point is the packaging, not the model.
 
 [![CI](https://github.com/WenleiZheng/aliciawenlei-titanic-streamlit/actions/workflows/ci.yml/badge.svg)](https://github.com/WenleiZheng/aliciawenlei-titanic-streamlit/actions/workflows/ci.yml)
 
-A demo project for Titanic survival prediction using **Streamlit**.  
-Includes:
-- Data loading and filtering functions (with tests ✅)
-- Logistic regression model for survival prediction
-- Containerized with Docker
-- CI pipeline via GitHub Actions
+## Result
 
-## Run locally
+10 x 5-fold cross-validation on 891 passengers ([results/evaluation.json](results/evaluation.json)):
+
+| | Accuracy | ROC AUC |
+|---|---:|---:|
+| Always predict "did not survive" | 0.616 | 0.500 |
+| Sex only | 0.787 | 0.767 |
+| Class, sex, age, family aboard, fare | 0.794 | 0.850 |
+
+The extra features hardly change accuracy over sex alone (0.787 to 0.794). What they add is better
+ranking of passengers by risk, which shows in the AUC.
+
+## Run
+
+Python 3.11.
+
 ```bash
-python -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
+ruff check .
 pytest -q
-streamlit run app/main.py
-# open http://localhost:8501
+python evaluate.py
+streamlit run app/main.py       # http://localhost:8501
 ```
-## Docker
+
+Or with Docker:
+
 ```bash
 docker build -t titanic-app .
 docker run --rm -p 8501:8501 titanic-app
-# open http://localhost:8501
 ```
+
+## Design
+
+- Imputation, scaling and encoding are steps of one scikit-learn `Pipeline`, so cross-validation fits them on training folds only and the app applies the same steps at prediction time.
+- The app trains on start-up and caches the model. With 891 rows that is quick and avoids shipping a pickled model.
+
+## Limitations
+
+- No hyperparameter search, feature engineering (titles, cabin, ticket groups) or held-out test set beyond cross-validation.
+- The probabilities have not been checked for calibration.
+- Data: the public 891-row Titanic training set as used in Kaggle's introductory competition.

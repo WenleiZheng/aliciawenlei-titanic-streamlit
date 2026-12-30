@@ -1,0 +1,14 @@
+{
+  "majority_class": {
+    "accuracy": 0.616,
+    "roc_auc": 0.5
+  },
+  "sex_only": {
+    "accuracy": 0.787,
+    "roc_auc": 0.767
+  },
+  "model": {
+    "accuracy": 0.794,
+    "roc_auc": 0.85
+  }
+}
