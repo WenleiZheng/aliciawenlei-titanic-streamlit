@@ -5,6 +5,17 @@ Docker and CI. It is a small practice project; the point is the packaging, not t
 
 [![CI](https://github.com/WenleiZheng/aliciawenlei-titanic-streamlit/actions/workflows/ci.yml/badge.svg)](https://github.com/WenleiZheng/aliciawenlei-titanic-streamlit/actions/workflows/ci.yml)
 
+![Cross-validated accuracy and ROC AUC of the model and two baselines](docs/evaluation.png)
+
+## In 30 seconds
+
+| | |
+|---|---|
+| **Problem** | Serve a small model so that preprocessing is the same in evaluation and in the app. |
+| **Approach** | Logistic regression in one scikit-learn Pipeline, compared with two baselines and served with Streamlit. |
+| **Finding** | Accuracy is 0.794 against 0.787 for sex alone, while ROC AUC rises from 0.767 to 0.850. |
+| **Limit** | A practice project on 891 passengers, with no hyperparameter search or held-out test set. |
+
 ## Result
 
 10 x 5-fold cross-validation on 891 passengers ([results/evaluation.json](results/evaluation.json)):
